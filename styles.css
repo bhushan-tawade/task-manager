@@ -1,0 +1,256 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Indie+Flower&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Indie Flower', cursive;
+    background: linear-gradient(135deg, #f5f1e8 0%, #e8dcc8 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.notebook {
+    background: linear-gradient(to right, #f9f6f0 0%, #fefdfb 100%);
+    width: 100%;
+    max-width: 700px;
+    padding: 60px 50px;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    position: relative;
+    border-left: 12px solid #d4a574;
+}
+
+/* Lined paper background */
+.notebook::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 28px,
+        #e8d4b8 28px,
+        #e8d4b8 29px
+    );
+    pointer-events: none;
+    border-radius: 8px;
+}
+
+/* Margin line */
+.notebook::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 35px;
+    bottom: 0;
+    width: 2px;
+    background-color: #d4a574;
+    opacity: 0.6;
+    border-radius: 8px;
+}
+
+.content {
+    position: relative;
+    z-index: 1;
+}
+
+h1 {
+    font-family: 'Caveat', cursive;
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: #2c1810;
+    margin-bottom: 40px;
+    text-align: center;
+    line-height: 50px;
+}
+
+.input-group {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 40px;
+    margin-left: 15px;
+}
+
+input[type="text"] {
+    flex: 1;
+    padding: 15px 18px;
+    border: 2px solid #d4a574;
+    border-radius: 6px;
+    outline: none;
+    font-family: 'Indie Flower', cursive;
+    font-size: 1.2rem;
+    background: rgba(255, 255, 255, 0.8);
+    color: #2c1810;
+    line-height: 32px;
+}
+
+input[type="text"]::placeholder {
+    color: #a0826d;
+    opacity: 0.7;
+}
+
+input[type="text"]:focus {
+    border-color: #8b6f47;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 0 8px rgba(139, 111, 71, 0.2);
+}
+
+#add-btn {
+    padding: 15px 28px;
+    border: 2px solid #d4a574;
+    background: linear-gradient(135deg, #d4a574 0%, #c9945f 100%);
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Indie Flower', cursive;
+    font-size: 1.2rem;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+#add-btn:hover:not(:disabled) {
+    background: linear-gradient(135deg, #c9945f 0%, #b8834a 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+#add-btn:disabled {
+    background: #d3d3d3;
+    border-color: #999;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.stats {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.2rem;
+    margin-bottom: 35px;
+    margin-left: 15px;
+    color: #5c4033;
+    font-weight: bold;
+    line-height: 32px;
+}
+
+.stats div {
+    background: rgba(212, 165, 116, 0.1);
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: 1px solid #d4a574;
+}
+
+ul {
+    list-style: none;
+    margin-left: 15px;
+}
+
+li {
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid #d4a574;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    line-height: 32px;
+    transition: all 0.2s ease;
+}
+
+li:hover {
+    background: rgba(255, 255, 255, 0.7);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.task-text {
+    flex: 1;
+    word-break: break-all;
+    color: #2c1810;
+    font-size: 1.5rem;
+}
+
+li.completed .task-text {
+    text-decoration: line-through;
+    color: #a0826d;
+    opacity: 0.7;
+}
+
+.actions {
+    display: flex;
+    gap: 6px;
+}
+
+.complete-btn,
+.delete-btn {
+    padding: 10px 16px;
+    border: 1.5px solid;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: 'Indie Flower', cursive;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: all 0.2s ease;
+}
+
+.complete-btn {
+    background: linear-gradient(135deg, #7cb342 0%, #689f38 100%);
+    color: white;
+    border-color: #558b2f;
+}
+
+.complete-btn:hover {
+    background: linear-gradient(135deg, #689f38 0%, #558b2f 100%);
+    transform: scale(1.05);
+}
+
+.delete-btn {
+    background: linear-gradient(135deg, #e57373 0%, #ef5350 100%);
+    color: white;
+    border-color: #c62828;
+}
+
+.delete-btn:hover {
+    background: linear-gradient(135deg, #ef5350 0%, #c62828 100%);
+    transform: scale(1.05);
+}
+
+/* Empty state message */
+.empty-message {
+    text-align: center;
+    color: #a0826d;
+    font-size: 1.3rem;
+    padding: 40px;
+    font-style: italic;
+    line-height: 40px;
+}
+
+@media (max-width: 600px) {
+    .notebook {
+        padding: 30px 20px;
+        border-left-width: 6px;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .input-group {
+        flex-direction: column;
+    }
+
+    #add-btn {
+        width: 100%;
+    }
+}

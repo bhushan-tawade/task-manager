@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="notebook">
+    <div class="content">
+        <h1>Task Manager</h1>
+        
+        <div class="input-group">
+            <input type="text" id="task-input" placeholder="Write your task here...">
+            <button id="add-btn" disabled>Add Task</button>
+        </div>
+
+        <div class="stats">
+            <div>📝 Total: <span id="total-count">0</span></div>
+            <div>✓ Completed: <span id="completed-count">0</span></div>
+        </div>
+
+        <ul id="task-list"></ul>
+        <div class="empty-message" id="empty-msg" style="display: none;">No tasks yet. Start writing!</div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
